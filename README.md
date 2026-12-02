@@ -1,16 +1,62 @@
-# Flaude — Claude Bridge for Figma
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Flaude: chat with Claude inside Figma. Select, describe, watch it build." width="100%">
+</p>
 
-Chat with Claude from a panel inside Figma. Select layers to point at them, describe the change, and Claude edits the file through the Figma MCP server while you watch. No more copying links between apps.
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F5BFF?style=flat-square"></a>
+  <img alt="Node 18 or newer" src="https://img.shields.io/badge/node-%E2%89%A518-121420?style=flat-square&logo=nodedotjs&logoColor=white">
+  <img alt="Figma desktop plugin" src="https://img.shields.io/badge/Figma-desktop%20plugin-121420?style=flat-square&logo=figma&logoColor=white">
+  <img alt="macOS, Linux, Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-121420?style=flat-square">
+  <img alt="Runs locally" src="https://img.shields.io/badge/runs-locally-FF7A45?style=flat-square">
+</p>
 
-```
-Figma plugin (figma-plugin/)  ──localhost:4545──▶  Bridge (bridge/)  ──▶  Claude agent ──▶ Figma MCP ──▶ your file
-  selection, context, chat                            token-protected       Claude Code login     use_figma etc.
-```
+<p align="center">
+  <a href="#install"><b>Install</b></a> ·
+  <a href="#using-it"><b>Using it</b></a> ·
+  <a href="#make-it-yours"><b>Make it yours</b></a> ·
+  <a href="#security"><b>Security</b></a> ·
+  <a href="#troubleshooting"><b>Troubleshooting</b></a>
+</p>
 
-Two modes in one panel:
+**Flaude** puts a Claude chat in a panel inside Figma. Select layers to point at them, describe the change, and Claude edits the file through the Figma MCP server while you watch. No more copying links between apps.
+
+<p align="center">
+  <img src="docs/images/panel.svg" alt="Illustration of the Flaude panel next to a selected button row on the Figma canvas. The user asks Claude in Build mode to fix the labels and fills; the reply ends with Select changed layers, Revert and Keep." width="100%">
+</p>
+
+## Highlights
+
+- **Point, don't paste.** Your selection becomes the target. Claude gets a compact layer snapshot and one screenshot instead of a link.
+- **Ask, Plan, Build.** Talk it through, agree a plan, or let Claude edit. The bridge enforces read-only modes, not just the prompt.
+- **Undo you can trust.** Every build snapshots the target first, so **Revert** puts it back exactly.
+- **One-click actions.** Explore options, Review, Handoff spec, Copy pass and Realistic data.
+- **Reads your tickets.** Paste a Jira key and Claude pulls in the ticket and linked Confluence spec, read-only.
+- **Local and locked down.** Runs on your machine under your own Claude login, behind a token, with an audit log.
+
+## How it works
+
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="Architecture: the Flaude plugin in Figma talks over HTTP to the bridge on localhost:4545. The bridge runs a Claude agent under your Claude login, which edits the open file through the Figma MCP server and optionally reads Jira and Confluence through the Atlassian MCP server." width="100%">
+</p>
+
+Two ways to use the panel:
 
 - **Send**: Claude edits the file directly (needs the bridge running).
 - **Copy prompt**: copies the layer links, your request and a layer snapshot, ready to paste into a claude.ai chat. Works with no bridge at all.
+
+## Contents
+
+- [What you need](#what-you-need)
+- [Install](#install)
+- [Daily use](#daily-use) · [Updating](#updating)
+- [Using it](#using-it): [Actions](#actions) · [Reviewing a build](#reviewing-a-build) · [Memory](#memory) · [Tokens](#tokens)
+- [Make it yours](#make-it-yours)
+- [Configuration](#configuration)
+- [Security](#security)
+- [Project layout](#project-layout)
+- [Good to know](#good-to-know)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
 
 ## What you need
 
@@ -114,6 +160,10 @@ Then in Figma: **Plugins** → **Development** → right-click **Flaude** → **
 
 The panel is a Claude chat that can see and edit your file.
 
+<p align="center">
+  <img src="docs/images/modes.svg" alt="Ask is read-only for questions and critique. Plan is read-only and produces a plan card you approve. Build edits the file after snapshotting the target." width="100%">
+</p>
+
 - **Modes** (Shift+Tab switches):
   - **Ask**: questions, critique, explanations. Read-only; nothing in the file changes.
   - **Plan**: Claude reads what it needs and replies with a plan card (goal, numbered changes with layer ids, components and tokens it will use, open questions). **Build this plan** runs it; **Revise** lets you push back first. Read-only until you approve.
@@ -146,6 +196,10 @@ The spacing and radius scales the checks use are at the top of the design checks
 ### Reviewing a build
 
 Every Build ends with **Select changed layers**, **Revert** and **Keep**.
+
+<p align="center">
+  <img src="docs/images/review-flow.svg" alt="Before Claude edits, the target is copied to a snapshots page. Claude edits. Revert puts the snapshot back; Keep deletes it." width="100%">
+</p>
 
 - Before Claude edits, the plugin copies the target onto a page called “Claude Bridge snapshots”. **Revert** puts that copy back where the original was and removes layers Claude added. Revert is an ordinary edit, so Cmd+Z undoes a revert too.
 - **Keep** deletes the snapshot. Only the last 10 builds keep snapshots; older ones are cleaned up automatically. Revert still works after closing and reopening the plugin.
@@ -189,6 +243,9 @@ Environment variables for `npm start` / `npm run doctor`:
 | `FIGMA_WRITE_TOOLS` | `use_figma` | Figma tools allowed to write in Build mode. |
 | `AUDIT` | on | Set to `off` to stop writing `bridge/logs/audit.jsonl`. |
 | `SETTING_SOURCES` | `user,project,local` | Claude Code setting sources to load. `user` is where your Figma and Atlassian servers live; `project` loads CLAUDE.md. |
+| `CONNECTOR_FIGMA_URL` | `https://mcp.figma.com/mcp` | Server the **Connect** button in settings adds for Figma. |
+| `CONNECTOR_ATLASSIAN_URL` | `https://mcp.atlassian.com/v1/mcp` | Server the **Connect** button adds for Jira and Confluence. |
+| `CLAUDE_CLI` | bundled | Path to a `claude` executable to use for sign-in and connections instead of the copy bundled with the bridge. |
 
 ## Security
 
@@ -225,6 +282,26 @@ The bridge is a server on your machine that can edit your Figma files and read y
 - Reads of other Figma files you can open, because your component libraries live in separate files.
 - Jira and Confluence search, which Claude uses to follow links from a ticket. Search terms go to Atlassian under your account.
 - Claude's edits land in the file like a collaborator's, so Cmd+Z won't undo them directly. **Revert** is the undo; Plan mode is the way to agree first; version history is the backstop.
+
+## Project layout
+
+```
+Flaude/
+├── figma-plugin/            The Figma plugin
+│   ├── manifest.json        Plugin manifest (name, network access, relaunch button)
+│   ├── code.js              Runs in Figma: selection, snapshots, design checks, Revert
+│   └── ui.html              The panel: chat, modes, actions, settings
+├── bridge/                  Local server the plugin talks to
+│   ├── server.mjs           HTTP server, token check, rate limiting
+│   ├── agent.mjs            Runs Claude, modes, tool guard, action prompts
+│   ├── connectors.mjs       Claude sign-in and Figma / Atlassian connections
+│   ├── memory.mjs           Per-file memory notes
+│   ├── models.mjs           Model and effort list
+│   ├── doctor.mjs           `npm run doctor`
+│   ├── rotate-token.mjs     `npm run rotate-token`
+│   └── workspace/           CLAUDE.md and design-system examples loaded into every session
+└── docs/images/             README artwork
+```
 
 ## Good to know
 
@@ -265,3 +342,12 @@ Whatever the symptom, `npm run doctor` in `bridge/` checks the whole chain and n
 | Doctor: an ANTHROPIC_API_KEY was rejected | `unset ANTHROPIC_API_KEY` (and remove it from `~/.zshrc` or `~/.bashrc`), so your Claude login is used. |
 | Not logged in | Settings, Connections, Claude account, Sign in. |
 | Prefer the terminal? | `claude mcp add --transport http --scope user figma https://mcp.figma.com/mcp`, then `claude` and `/mcp` to sign in. Same for Atlassian with `https://mcp.atlassian.com/v1/mcp`. The plugin picks these up too. |
+
+## License
+
+[MIT](LICENSE) © 2026 Prabesh Shakya
+
+<p align="center">
+  <img src="docs/images/logo.svg" alt="Flaude logo" width="56"><br>
+  <sub>Flaude is an independent project. It is not affiliated with or endorsed by Figma or Anthropic.</sub>
+</p>

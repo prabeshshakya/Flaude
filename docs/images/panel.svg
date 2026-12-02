@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="t d">
+  <title id="t">The Flaude panel in Figma</title>
+  <desc id="d">Illustration: a card is selected on the canvas. In the Flaude panel the selected layers show as target chips, the user asks Claude in Build mode to fix the buttons, and Claude's reply ends with Select changed layers, Revert and Keep.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#C9CCD6"/>
+    </pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#141828" flood-opacity="0.16"/>
+    </filter>
+    <filter id="sh2" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#141828" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #1E1E1E; }
+    .s { font-size: 12px; }
+    .xs { font-size: 11px; fill: #6E6E6E; }
+    .b { font-weight: 600; }
+    .mute { fill: #6E6E6E; }
+    .ic { fill: none; stroke: #1E1E1E; stroke-width: 1.2; stroke-linecap: round; }
+  </style>
+
+  <!-- window -->
+  <rect width="1200" height="720" rx="18" fill="#EEF0F4"/>
+  <rect width="1200" height="720" rx="18" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="1199" height="719" rx="18" fill="none" stroke="#D9DCE5"/>
+
+  <!-- canvas: a checkout card -->
+  <text x="96" y="92" class="xs">Checkout / Payment</text>
+  <g transform="translate(96 102)" filter="url(#sh2)">
+    <rect width="520" height="520" rx="16" fill="#FFFFFF"/>
+    <text x="36" y="58" font-size="24" font-weight="700">Payment details</text>
+    <text x="36" y="86" class="s mute">All transactions are secure and encrypted.</text>
+    <g transform="translate(36 116)">
+      <text x="0" y="0" class="xs">Name on card</text>
+      <rect y="10" width="448" height="44" rx="8" fill="#FFFFFF" stroke="#D6D9E2"/>
+      <text x="14" y="38" class="s">Avery Lin</text>
+      <text x="0" y="86" class="xs">Card number</text>
+      <rect y="96" width="448" height="44" rx="8" fill="#FFFFFF" stroke="#D6D9E2"/>
+      <text x="14" y="124" class="s">4242 4242 4242 4242</text>
+      <text x="0" y="172" class="xs">Expiry</text>
+      <rect y="182" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#D6D9E2"/>
+      <text x="14" y="210" class="s">09 / 29</text>
+      <text x="234" y="172" class="xs">CVC</text>
+      <rect x="234" y="182" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#D6D9E2"/>
+      <text x="248" y="210" class="s">•••</text>
+      <rect y="250" width="448" height="1" fill="#ECEEF3"/>
+      <text x="0" y="284" class="s mute">Total</text>
+      <text x="448" y="284" class="s b" text-anchor="end">$248.00</text>
+    </g>
+    <!-- buttons (the selection) -->
+    <rect x="36" y="428" width="216" height="48" rx="10" fill="#FFFFFF" stroke="#C8CCD8"/>
+    <text x="144" y="457" class="s b" text-anchor="middle">Back to cart</text>
+    <rect x="268" y="428" width="216" height="48" rx="10" fill="#2F5BFF"/>
+    <text x="376" y="457" class="s b" text-anchor="middle" style="fill:#FFFFFF">Pay now</text>
+  </g>
+  <!-- selection box around the button row -->
+  <g transform="translate(96 102)">
+    <rect x="28" y="420" width="464" height="64" fill="none" stroke="#0D99FF" stroke-width="1.5"/>
+    <g fill="#FFFFFF" stroke="#0D99FF" stroke-width="1.5">
+      <rect x="24" y="416" width="8" height="8"/><rect x="488" y="416" width="8" height="8"/>
+      <rect x="24" y="480" width="8" height="8"/><rect x="488" y="480" width="8" height="8"/>
+    </g>
+    <rect x="28" y="492" width="66" height="18" rx="3" fill="#0D99FF"/>
+    <text x="61" y="505" font-size="10" font-weight="600" text-anchor="middle" style="fill:#FFFFFF">Actions</text>
+  </g>
+
+  <!-- panel -->
+  <g transform="translate(696 40)" filter="url(#sh)">
+    <rect width="440" height="640" rx="12" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(696 40)">
+    <!-- title bar -->
+    <rect width="440" height="36" rx="12" fill="#2C2C2C"/>
+    <rect y="24" width="440" height="12" fill="#2C2C2C"/>
+    <text x="16" y="23" font-size="12" font-weight="600" style="fill:#FFFFFF">Flaude</text>
+    <path d="M418 13l8 8M426 13l-8 8" stroke="#BDBDBD" stroke-width="1.3" stroke-linecap="round"/>
+
+    <!-- header -->
+    <g transform="translate(0 36)">
+      <path class="ic" d="M14.5 16h11M14.5 20h11M14.5 24h7"/>
+      <text x="40" y="24" class="s b">Payment buttons</text>
+      <circle cx="306" cy="20" r="4" fill="#14AE5C"/>
+      <text x="316" y="24" class="xs">Ready</text>
+      <path class="ic" d="M380 14.5v11M374.5 20h11"/>
+      <path class="ic" d="M408.5 16.5h6M417.5 16.5h2M408.5 23.5h2M413.5 23.5h6"/>
+      <circle cx="416" cy="16.5" r="1.5" class="ic"/><circle cx="412" cy="23.5" r="1.5" class="ic"/>
+      <rect y="39" width="440" height="1" fill="#E6E6E6"/>
+    </g>
+
+    <!-- target -->
+    <g transform="translate(0 76)">
+      <circle cx="21" cy="20" r="4.5" fill="none" stroke="#007BE5" stroke-width="1.3"/>
+      <path d="M21 13v3.5M21 23.5V27M14 20h3.5M24.5 20H28" stroke="#007BE5" stroke-width="1.3"/>
+      <rect x="36" y="9" width="108" height="22" rx="5" fill="#E5F4FF"/>
+      <text x="90" y="24" font-size="11" text-anchor="middle" style="fill:#007BE5">Button / Secondary</text>
+      <rect x="150" y="9" width="98" height="22" rx="5" fill="#E5F4FF"/>
+      <text x="199" y="24" font-size="11" text-anchor="middle" style="fill:#007BE5">Button / Primary</text>
+      <rect x="340" y="8" width="86" height="24" rx="5" fill="#FFFFFF" stroke="#E6E6E6"/>
+      <text x="383" y="24" class="xs" text-anchor="middle" style="fill:#1E1E1E">Keep target</text>
+      <rect y="39" width="440" height="1" fill="#E6E6E6"/>
+    </g>
+
+    <!-- conversation -->
+    <g transform="translate(0 130)">
+      <!-- user -->
+      <rect x="112" y="18" width="312" height="58" rx="10" fill="#F5F5F5"/>
+      <text x="126" y="42" class="s">Make both labels sentence case and bind</text>
+      <text x="126" y="60" class="s">the fills to our color tokens.</text>
+      <rect x="370" y="0" width="54" height="14" rx="3" fill="#FFF0E9"/>
+      <text x="397" y="11" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.6" style="fill:#D4572A">BUILD</text>
+
+      <!-- claude -->
+      <text x="16" y="104" class="s">Renamed 2 labels to sentence case and bound</text>
+      <text x="16" y="122" class="s">both fills: <tspan font-family="ui-monospace, Menlo, monospace" font-size="11" style="fill:#007BE5">color/brand/primary</tspan> and</text>
+      <text x="16" y="140" class="s"><tspan font-family="ui-monospace, Menlo, monospace" font-size="11" style="fill:#007BE5">color/surface/default</tspan>. Checked with one</text>
+      <text x="16" y="158" class="s">screenshot; nothing outside the target changed.</text>
+
+      <!-- build card -->
+      <rect x="16" y="176" width="408" height="92" rx="10" fill="#FFFFFF" stroke="#E6E6E6"/>
+      <text x="30" y="200" class="xs b" style="fill:#1E1E1E">Build finished · snapshot saved</text>
+      <rect x="30" y="214" width="168" height="28" rx="6" fill="#0D99FF"/>
+      <text x="114" y="232" font-size="11" font-weight="600" text-anchor="middle" style="fill:#FFFFFF">Select 4 changed layers</text>
+      <rect x="206" y="214" width="70" height="28" rx="6" fill="#FFFFFF" stroke="#C8C8C8"/>
+      <text x="241" y="232" font-size="11" font-weight="600" text-anchor="middle">Revert</text>
+      <rect x="284" y="214" width="58" height="28" rx="6" fill="#FFFFFF" stroke="#C8C8C8"/>
+      <text x="313" y="232" font-size="11" font-weight="600" text-anchor="middle">Keep</text>
+      <text x="30" y="260" font-size="10" class="mute" style="fill:#A8A8A8">Revert puts the original back. Keep drops the snapshot.</text>
+
+      <text x="16" y="292" font-size="10" style="fill:#A8A8A8">Sonnet · Auto · 21s · 14.2k in (10.8k cached) · 1.1k out · ~$0.04</text>
+    </g>
+
+    <!-- footer: actions + composer -->
+    <g transform="translate(0 452)">
+      <rect y="0" width="440" height="1" fill="#E6E6E6"/>
+      <g font-size="11">
+        <rect x="16" y="12" width="100" height="24" rx="12" fill="#FFFFFF" stroke="#E6E6E6"/><text x="66" y="28" text-anchor="middle">Explore options</text>
+        <rect x="122" y="12" width="58" height="24" rx="12" fill="#FFFFFF" stroke="#E6E6E6"/><text x="151" y="28" text-anchor="middle">Review</text>
+        <rect x="186" y="12" width="88" height="24" rx="12" fill="#FFFFFF" stroke="#E6E6E6"/><text x="230" y="28" text-anchor="middle">Handoff spec</text>
+        <rect x="280" y="12" width="72" height="24" rx="12" fill="#FFFFFF" stroke="#E6E6E6"/><text x="316" y="28" text-anchor="middle">Copy pass</text>
+        <rect x="358" y="12" width="96" height="24" rx="12" fill="#FFFFFF" stroke="#E6E6E6"/><text x="406" y="28" text-anchor="middle">Realistic data</text>
+      </g>
+      <defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+      <rect x="392" y="8" width="48" height="32" fill="url(#fade)"/>
+      <rect x="12" y="46" width="416" height="130" rx="10" fill="#FFFFFF" stroke="#C8C8C8"/>
+      <text x="26" y="72" class="s" style="fill:#A8A8A8">Describe the change…</text>
+      <!-- seg -->
+      <rect x="22" y="136" width="146" height="28" rx="6" fill="#F5F5F5"/>
+      <text x="44" y="154" class="xs" text-anchor="middle">Ask</text>
+      <text x="90" y="154" class="xs" text-anchor="middle">Plan</text>
+      <rect x="116" y="138" width="50" height="24" rx="5" fill="#FFFFFF" stroke="#E6E6E6"/>
+      <text x="141" y="154" font-size="11" font-weight="600" text-anchor="middle">Build</text>
+      <!-- camera, clip -->
+      <g transform="translate(176 142)"><rect x="2" y="4.5" width="12" height="8.5" rx="1.5" class="ic"/><circle cx="8" cy="8.75" r="2.25" class="ic"/><path class="ic" d="M5.5 4.5l1-1.5h3l1 1.5"/></g>
+      <g transform="translate(202 142)"><path class="ic" d="M10.5 5L6 9.5a1.25 1.25 0 001.8 1.8l4.6-4.6a2.5 2.5 0 00-3.6-3.6L4.2 7.7a3.75 3.75 0 005.3 5.3L13 9.5"/></g>
+      <!-- model -->
+      <text x="262" y="154" font-size="11" font-weight="600">Sonnet</text>
+      <text x="306" y="154" class="xs">Auto</text>
+      <path d="M334 152l3-3 3 3" fill="none" stroke="#1E1E1E" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- copy -->
+      <g transform="translate(347 142)"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" class="ic"/><path class="ic" d="M10.5 5.5v-2a1 1 0 00-1-1h-6a1 1 0 00-1 1v6a1 1 0 001 1h2"/></g>
+      <rect x="368" y="136" width="52" height="28" rx="6" fill="#0D99FF"/>
+      <text x="394" y="154" font-size="11" font-weight="600" text-anchor="middle" style="fill:#FFFFFF">Send</text>
+    </g>
+  </g>
+</svg>
