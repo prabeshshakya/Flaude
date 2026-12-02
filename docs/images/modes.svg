@@ -2,23 +2,23 @@
   <title id="t">Ask, Plan and Build modes</title>
   <desc id="d">Ask answers questions and is read-only. Plan proposes a plan card and is read-only until you approve it. Build edits the file. The bridge blocks write tools in Ask and Plan.</desc>
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
-    .h { font-size: 26px; font-weight: 700; fill: #121420; }
-    .p { font-size: 15px; fill: #5A6078; }
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .h { font-size: 26px; font-weight: 700; fill: #1E1E1E; }
+    .p { font-size: 15px; fill: #5E5E5E; }
     .tag { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
-    .k { font-size: 12px; font-weight: 600; fill: #8A90A8; }
+    .k { font-size: 12px; font-weight: 600; fill: #8C8C8C; }
   </style>
-  <rect width="1200" height="300" rx="20" fill="#F7F8FC"/>
-  <rect x="0.5" y="0.5" width="1199" height="299" rx="20" fill="none" stroke="#E3E6F0"/>
+  <rect width="1200" height="300" rx="20" fill="#F5F5F5"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="20" fill="none" stroke="#E6E6E6"/>
 
   <!-- Ask -->
   <g transform="translate(32 32)">
-    <rect width="352" height="200" rx="16" fill="#FFFFFF" stroke="#DADEEA"/>
-    <circle cx="44" cy="48" r="20" fill="#EAF0FF"/>
-    <text x="44" y="56" text-anchor="middle" font-size="22" font-weight="700" fill="#2F5BFF">?</text>
+    <rect width="352" height="200" rx="16" fill="#FFFFFF" stroke="#E0E0E0"/>
+    <circle cx="44" cy="48" r="20" fill="#E5F4FF"/>
+    <text x="44" y="56" text-anchor="middle" font-size="22" font-weight="700" fill="#0D99FF">?</text>
     <text x="78" y="57" class="h">Ask</text>
-    <rect x="236" y="34" width="92" height="24" rx="12" fill="#EAF0FF"/>
-    <text x="282" y="50" text-anchor="middle" class="tag" fill="#2F5BFF">READ-ONLY</text>
+    <rect x="236" y="34" width="92" height="24" rx="12" fill="#E5F4FF"/>
+    <text x="282" y="50" text-anchor="middle" class="tag" fill="#0D99FF">READ-ONLY</text>
     <text x="24" y="104" class="p">Questions, critique, explanations.</text>
     <text x="24" y="128" class="p">Nothing in the file changes.</text>
     <text x="24" y="176" class="k">Good for: “Why does this feel cramped?”</text>
@@ -26,12 +26,12 @@
 
   <!-- Plan -->
   <g transform="translate(424 32)">
-    <rect width="352" height="200" rx="16" fill="#FFFFFF" stroke="#DADEEA"/>
-    <circle cx="44" cy="48" r="20" fill="#EAF0FF"/>
-    <path d="M35 41h18M35 48h18M35 55h11" stroke="#2F5BFF" stroke-width="2.4" stroke-linecap="round"/>
+    <rect width="352" height="200" rx="16" fill="#FFFFFF" stroke="#E0E0E0"/>
+    <circle cx="44" cy="48" r="20" fill="#E5F4FF"/>
+    <path d="M35 41h18M35 48h18M35 55h11" stroke="#0D99FF" stroke-width="2.4" stroke-linecap="round"/>
     <text x="78" y="57" class="h">Plan</text>
-    <rect x="236" y="34" width="92" height="24" rx="12" fill="#EAF0FF"/>
-    <text x="282" y="50" text-anchor="middle" class="tag" fill="#2F5BFF">READ-ONLY</text>
+    <rect x="236" y="34" width="92" height="24" rx="12" fill="#E5F4FF"/>
+    <text x="282" y="50" text-anchor="middle" class="tag" fill="#0D99FF">READ-ONLY</text>
     <text x="24" y="104" class="p">A plan card: goal, numbered changes,</text>
     <text x="24" y="128" class="p">components and tokens. You approve it.</text>
     <text x="24" y="176" class="k">Then: Build this plan, or Revise</text>
@@ -39,20 +39,20 @@
 
   <!-- Build -->
   <g transform="translate(816 32)">
-    <rect width="352" height="200" rx="16" fill="#FFFFFF" stroke="#FF7A45" stroke-width="1.5"/>
-    <circle cx="44" cy="48" r="20" fill="#FFF0E9"/>
-    <path d="M36 56l3-9 11-11 6 6-11 11z M39 47l6 6" fill="none" stroke="#FF7A45" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect width="352" height="200" rx="16" fill="#FFFFFF" stroke="#9747FF" stroke-width="1.5"/>
+    <circle cx="44" cy="48" r="20" fill="#F3EBFF"/>
+    <path d="M36 56l3-9 11-11 6 6-11 11z M39 47l6 6" fill="none" stroke="#9747FF" stroke-width="2.2" stroke-linejoin="round"/>
     <text x="78" y="57" class="h">Build</text>
-    <rect x="250" y="34" width="78" height="24" rx="12" fill="#FFF0E9"/>
-    <text x="289" y="50" text-anchor="middle" class="tag" fill="#D4572A">EDITS</text>
+    <rect x="250" y="34" width="78" height="24" rx="12" fill="#F3EBFF"/>
+    <text x="289" y="50" text-anchor="middle" class="tag" fill="#7B2FE0">EDITS</text>
     <text x="24" y="104" class="p">Claude edits the open file now, after</text>
     <text x="24" y="128" class="p">snapshotting the target for Revert.</text>
     <text x="24" y="176" class="k">Ends with: Select changed · Revert · Keep</text>
   </g>
 
   <!-- arrows -->
-  <path d="M388 132h30" stroke="#C0C5D6" stroke-width="2"/>
-  <path d="M780 132h30" stroke="#C0C5D6" stroke-width="2"/>
+  <path d="M388 132h30" stroke="#C8C8C8" stroke-width="2"/>
+  <path d="M780 132h30" stroke="#C8C8C8" stroke-width="2"/>
 
-  <text x="600" y="270" text-anchor="middle" font-size="14" fill="#5A6078">Shift+Tab switches modes. The bridge blocks every write tool in Ask and Plan, whatever Claude decides.</text>
+  <text x="600" y="270" text-anchor="middle" font-size="14" fill="#5E5E5E">Shift+Tab switches modes. The bridge blocks every write tool in Ask and Plan, whatever Claude decides.</text>
 </svg>

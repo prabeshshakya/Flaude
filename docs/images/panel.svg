@@ -3,17 +3,17 @@
   <desc id="d">Illustration: a card is selected on the canvas. In the Flaude panel the selected layers show as target chips, the user asks Claude in Build mode to fix the buttons, and Claude's reply ends with Select changed layers, Revert and Keep.</desc>
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#C9CCD6"/>
+      <circle cx="1" cy="1" r="1" fill="#D4D4D4"/>
     </pattern>
     <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#141828" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#000000" flood-opacity="0.16"/>
     </filter>
     <filter id="sh2" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#141828" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.08"/>
     </filter>
   </defs>
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #1E1E1E; }
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1E1E1E; }
     .s { font-size: 12px; }
     .xs { font-size: 11px; fill: #6E6E6E; }
     .b { font-weight: 600; }
@@ -22,9 +22,9 @@
   </style>
 
   <!-- window -->
-  <rect width="1200" height="720" rx="18" fill="#EEF0F4"/>
+  <rect width="1200" height="720" rx="18" fill="#EDEDED"/>
   <rect width="1200" height="720" rx="18" fill="url(#dots)"/>
-  <rect x="0.5" y="0.5" width="1199" height="719" rx="18" fill="none" stroke="#D9DCE5"/>
+  <rect x="0.5" y="0.5" width="1199" height="719" rx="18" fill="none" stroke="#E0E0E0"/>
 
   <!-- canvas: a checkout card -->
   <text x="96" y="92" class="xs">Checkout / Payment</text>
@@ -34,25 +34,25 @@
     <text x="36" y="86" class="s mute">All transactions are secure and encrypted.</text>
     <g transform="translate(36 116)">
       <text x="0" y="0" class="xs">Name on card</text>
-      <rect y="10" width="448" height="44" rx="8" fill="#FFFFFF" stroke="#D6D9E2"/>
+      <rect y="10" width="448" height="44" rx="8" fill="#FFFFFF" stroke="#E0E0E0"/>
       <text x="14" y="38" class="s">Avery Lin</text>
       <text x="0" y="86" class="xs">Card number</text>
-      <rect y="96" width="448" height="44" rx="8" fill="#FFFFFF" stroke="#D6D9E2"/>
+      <rect y="96" width="448" height="44" rx="8" fill="#FFFFFF" stroke="#E0E0E0"/>
       <text x="14" y="124" class="s">4242 4242 4242 4242</text>
       <text x="0" y="172" class="xs">Expiry</text>
-      <rect y="182" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#D6D9E2"/>
+      <rect y="182" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#E0E0E0"/>
       <text x="14" y="210" class="s">09 / 29</text>
       <text x="234" y="172" class="xs">CVC</text>
-      <rect x="234" y="182" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#D6D9E2"/>
+      <rect x="234" y="182" width="214" height="44" rx="8" fill="#FFFFFF" stroke="#E0E0E0"/>
       <text x="248" y="210" class="s">•••</text>
-      <rect y="250" width="448" height="1" fill="#ECEEF3"/>
+      <rect y="250" width="448" height="1" fill="#EEEEEE"/>
       <text x="0" y="284" class="s mute">Total</text>
       <text x="448" y="284" class="s b" text-anchor="end">$248.00</text>
     </g>
     <!-- buttons (the selection) -->
-    <rect x="36" y="428" width="216" height="48" rx="10" fill="#FFFFFF" stroke="#C8CCD8"/>
+    <rect x="36" y="428" width="216" height="48" rx="10" fill="#FFFFFF" stroke="#C8C8C8"/>
     <text x="144" y="457" class="s b" text-anchor="middle">Back to cart</text>
-    <rect x="268" y="428" width="216" height="48" rx="10" fill="#2F5BFF"/>
+    <rect x="268" y="428" width="216" height="48" rx="10" fill="#0D99FF"/>
     <text x="376" y="457" class="s b" text-anchor="middle" style="fill:#FFFFFF">Pay now</text>
   </g>
   <!-- selection box around the button row -->
@@ -108,8 +108,8 @@
       <rect x="112" y="18" width="312" height="58" rx="10" fill="#F5F5F5"/>
       <text x="126" y="42" class="s">Make both labels sentence case and bind</text>
       <text x="126" y="60" class="s">the fills to our color tokens.</text>
-      <rect x="370" y="0" width="54" height="14" rx="3" fill="#FFF0E9"/>
-      <text x="397" y="11" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.6" style="fill:#D4572A">BUILD</text>
+      <rect x="370" y="0" width="54" height="14" rx="3" fill="#F3EBFF"/>
+      <text x="397" y="11" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.6" style="fill:#7B2FE0">BUILD</text>
 
       <!-- claude -->
       <text x="16" y="104" class="s">Renamed 2 labels to sentence case and bound</text>

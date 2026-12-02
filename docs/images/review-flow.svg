@@ -3,49 +3,49 @@
   <desc id="d">Before Claude edits, the plugin copies the target to a snapshots page. Claude edits. You then choose Revert, which puts the snapshot back, or Keep, which deletes the snapshot.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0 0L10 5L0 10z" fill="#5A6078"/>
+      <path d="M0 0L10 5L0 10z" fill="#5E5E5E"/>
     </marker>
   </defs>
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
-    .n { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #8A90A8; }
-    .h { font-size: 19px; font-weight: 700; fill: #121420; }
-    .p { font-size: 13px; fill: #5A6078; }
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .n { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #8C8C8C; }
+    .h { font-size: 19px; font-weight: 700; fill: #1E1E1E; }
+    .p { font-size: 13px; fill: #5E5E5E; }
   </style>
-  <rect width="1200" height="260" rx="20" fill="#F7F8FC"/>
-  <rect x="0.5" y="0.5" width="1199" height="259" rx="20" fill="none" stroke="#E3E6F0"/>
+  <rect width="1200" height="260" rx="20" fill="#F5F5F5"/>
+  <rect x="0.5" y="0.5" width="1199" height="259" rx="20" fill="none" stroke="#E6E6E6"/>
 
   <g transform="translate(32 40)">
-    <rect width="260" height="180" rx="14" fill="#FFFFFF" stroke="#DADEEA"/>
+    <rect width="260" height="180" rx="14" fill="#FFFFFF" stroke="#E0E0E0"/>
     <text x="22" y="36" class="n">1 · SNAPSHOT</text>
     <text x="22" y="70" class="h">Target copied</text>
     <text x="22" y="100" class="p">to the page “Claude Bridge</text>
     <text x="22" y="120" class="p">snapshots” before any edit.</text>
     <text x="22" y="156" class="p">Last 10 builds are kept.</text>
   </g>
-  <line x1="296" y1="130" x2="340" y2="130" stroke="#5A6078" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="296" y1="130" x2="340" y2="130" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
 
   <g transform="translate(346 40)">
-    <rect width="260" height="180" rx="14" fill="#FFFFFF" stroke="#DADEEA"/>
+    <rect width="260" height="180" rx="14" fill="#FFFFFF" stroke="#E0E0E0"/>
     <text x="22" y="36" class="n">2 · BUILD</text>
     <text x="22" y="70" class="h">Claude edits</text>
     <text x="22" y="100" class="p">through use_figma, confined</text>
     <text x="22" y="120" class="p">to the file you have open.</text>
     <text x="22" y="156" class="p">Changed layers are tracked.</text>
   </g>
-  <path d="M610 130 C 640 130, 640 82, 668 82" fill="none" stroke="#5A6078" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M610 130 C 640 130, 640 178, 668 178" fill="none" stroke="#5A6078" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M610 130 C 640 130, 640 82, 668 82" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M610 130 C 640 130, 640 178, 668 178" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
 
   <g transform="translate(674 40)">
-    <rect width="494" height="84" rx="14" fill="#FFFFFF" stroke="#DADEEA"/>
+    <rect width="494" height="84" rx="14" fill="#FFFFFF" stroke="#E0E0E0"/>
     <rect x="20" y="24" width="84" height="36" rx="8" fill="#FFFFFF" stroke="#C8C8C8"/>
-    <text x="62" y="47" text-anchor="middle" font-size="14" font-weight="600" fill="#121420">Revert</text>
+    <text x="62" y="47" text-anchor="middle" font-size="14" font-weight="600" fill="#1E1E1E">Revert</text>
     <text x="124" y="40" class="p">Puts the snapshot back where the original was</text>
     <text x="124" y="60" class="p">and removes layers Claude added. Cmd+Z undoes it.</text>
   </g>
   <g transform="translate(674 136)">
-    <rect width="494" height="84" rx="14" fill="#FFFFFF" stroke="#DADEEA"/>
-    <rect x="20" y="24" width="84" height="36" rx="8" fill="#2F5BFF"/>
+    <rect width="494" height="84" rx="14" fill="#FFFFFF" stroke="#E0E0E0"/>
+    <rect x="20" y="24" width="84" height="36" rx="8" fill="#0D99FF"/>
     <text x="62" y="47" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">Keep</text>
     <text x="124" y="40" class="p">Deletes the snapshot. The edits stay, and</text>
     <text x="124" y="60" class="p">version history remains the backstop.</text>

@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F5BFF?style=flat-square"></a>
-  <img alt="Node 18 or newer" src="https://img.shields.io/badge/node-%E2%89%A518-121420?style=flat-square&logo=nodedotjs&logoColor=white">
-  <img alt="Figma desktop plugin" src="https://img.shields.io/badge/Figma-desktop%20plugin-121420?style=flat-square&logo=figma&logoColor=white">
-  <img alt="macOS, Linux, Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-121420?style=flat-square">
-  <img alt="Runs locally" src="https://img.shields.io/badge/runs-locally-FF7A45?style=flat-square">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0D99FF?style=flat-square"></a>
+  <img alt="Node 18 or newer" src="https://img.shields.io/badge/node-%E2%89%A518-1E1E1E?style=flat-square&logo=nodedotjs&logoColor=white">
+  <img alt="Figma desktop plugin" src="https://img.shields.io/badge/Figma-desktop%20plugin-1E1E1E?style=flat-square&logo=figma&logoColor=white">
+  <img alt="macOS, Linux, Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-1E1E1E?style=flat-square">
+  <img alt="Runs locally" src="https://img.shields.io/badge/runs-locally-9747FF?style=flat-square">
 </p>
 
 <p align="center">
